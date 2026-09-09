@@ -1,3 +1,69 @@
+/* Simplified pre-PACE preparation patch: reusable SF9 detection only. */
+(function installSf9PACEHelpers() {
+  'use strict';
+
+  function valueFromElement(id) {
+    const el = typeof document !== 'undefined' ? document.getElementById(id) : null;
+    return el ? String(el.value || el.textContent || '').trim() : '';
+  }
+
+  function firstValue(values) {
+    for (const value of values) {
+      if (value != null && String(value).trim()) return String(value).trim();
+    }
+    return '';
+  }
+
+  function resolveCurrentSf9ClassInfo() {
+    try {
+      const context = window.CTMLoadedClassContext && typeof window.CTMLoadedClassContext === 'object'
+        ? window.CTMLoadedClassContext
+        : {};
+      const nested = context.currentClass || context.classInfo || context.classData || context.metadata || {};
+      const shared = window.CTMSharedHeader && typeof window.CTMSharedHeader.get === 'function'
+        ? window.CTMSharedHeader
+        : null;
+      const classId = firstValue([window.currentClassId, context.classId, context.id, nested.classId, nested.id]);
+      if (!classId) return null;
+      return Object.assign({}, nested, context, {
+        classId,
+        schoolYear: firstValue([
+          context.schoolYear, nested.schoolYear,
+          shared ? shared.get('schoolYear') : '',
+          valueFromElement('crSchoolYear'), valueFromElement('sf1SchoolYear'),
+          valueFromElement('sf2SchoolYear'), valueFromElement('sf8SchoolYear')
+        ]),
+        gradeLevel: firstValue([
+          context.gradeLevel, context.grade, nested.gradeLevel, nested.grade,
+          shared ? shared.get('gradeLevel') : '',
+          valueFromElement('crGradeLevel'), valueFromElement('sf1GradeLevel'),
+          valueFromElement('sf2GradeLevel'), valueFromElement('sf8Grade')
+        ])
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isPACESystem(classInfo) {
+    try {
+      if (typeof window.getAssessmentSystem !== 'function') return false;
+      const info = classInfo && typeof classInfo === 'object' ? classInfo : resolveCurrentSf9ClassInfo();
+      return !!info && window.getAssessmentSystem(info) === 'PACE';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isCurrentClassPACE() {
+    const info = resolveCurrentSf9ClassInfo();
+    return info ? isPACESystem(info) : false;
+  }
+
+  window.isPACESystem = isPACESystem;
+  window.isCurrentClassPACE = isCurrentClassPACE;
+})();
+
 (() => {
   'use strict';
   if (window.CTMSF9 && typeof window.CTMSF9.init === 'function') return;
@@ -920,13 +986,13 @@ function computeMapehParent(displayProfile, learnerReport, gradeSheetData) {
   }
 
   const SF9_SHARED_HEADER_FIELDS = {
-    adviser: { sf9Id:'sf9Adviser', sharedField:'teacherName', metaGroup:'signatories', metaKey:'adviser', peers:['crTeacher','sf1Teacher','sf2Teacher','sf3Teacher','sf8Teacher'] },
-    schoolHead: { sf9Id:'sf9SchoolHead', sharedField:'schoolHead', metaGroup:'signatories', metaKey:'schoolHead', peers:['sf2SchoolHead','sf1SchoolHead','sf3SchoolHead','sf8SchoolHead','schoolHead'] },
-    region: { sf9Id:'sf9Region', sharedField:'region', metaGroup:'location', metaKey:'region', peers:['crRegion','sf1Region','sf3Region','sf8Region'] },
-    division: { sf9Id:'sf9Division', sharedField:'division', metaGroup:'location', metaKey:'division', peers:['crDivision','sf1Division','sf3Division','sf8Division'] },
-    school: { sf9Id:'sf9School', sharedField:'schoolName', metaGroup:'location', metaKey:'school', peers:['crSchoolName','sf1SchoolName','sf2SchoolName','sf3SchoolName','sf8SchoolName','schoolName','school'] },
-    district: { sf9Id:'sf9District', sharedField:'district', metaGroup:'location', metaKey:'district', peers:['crDistrict','sf1District','sf3District','sf8District'] },
-    schoolAddress: { sf9Id:'sf9SchoolAddress', sharedField:'schoolAddress', metaGroup:'location', metaKey:'schoolAddress', peers:['crSchoolAddress','sf1SchoolAddress','sf2SchoolAddress','sf8SchoolAddress','schoolAddress'] }
+    adviser: { sf9Id:'sf9Adviser', sharedField:'teacherName', metaGroup:'signatories', metaKey:'adviser', peers:['crTeacher','sf1Teacher','sf2Teacher','sf3Teacher','sf5Teacher','sf8Teacher'] },
+    schoolHead: { sf9Id:'sf9SchoolHead', sharedField:'schoolHead', metaGroup:'signatories', metaKey:'schoolHead', peers:['sf1SchoolHead','sf2SchoolHead','sf3SchoolHead','sf5SchoolHead','sf8SchoolHead','schoolHead'] },
+    region: { sf9Id:'sf9Region', sharedField:'region', metaGroup:'location', metaKey:'region', peers:['crRegion','sf1Region','sf2Region','sf3Region','sf5Region','sf8Region'] },
+    division: { sf9Id:'sf9Division', sharedField:'division', metaGroup:'location', metaKey:'division', peers:['crDivision','sf1Division','sf2Division','sf3Division','sf5Division','sf8Division'] },
+    school: { sf9Id:'sf9School', sharedField:'schoolName', metaGroup:'location', metaKey:'school', peers:['crSchoolName','sf1SchoolName','sf2SchoolName','sf3SchoolName','sf5SchoolName','sf8SchoolName','schoolName','school'] },
+    district: { sf9Id:'sf9District', sharedField:'district', metaGroup:'location', metaKey:'district', peers:['crDistrict','sf1District','sf2District','sf3District','sf5District','sf8District'] },
+    schoolAddress: { sf9Id:'sf9SchoolAddress', sharedField:'schoolAddress', metaGroup:'location', metaKey:'schoolAddress', peers:['crSchoolAddress','sf1SchoolAddress','sf2SchoolAddress','sf3SchoolAddress','sf5SchoolAddress','sf8SchoolAddress','schoolAddress'] }
   };
   const SF9_SHARED_ID_TO_FIELD = Object.keys(SF9_SHARED_HEADER_FIELDS).reduce((acc, key) => {
     const cfg = SF9_SHARED_HEADER_FIELDS[key];
@@ -1323,11 +1389,11 @@ function computeMapehParent(displayProfile, learnerReport, gradeSheetData) {
   function printAllLearners() { if (!dom.sf9PrintArea) return; dom.sf9PrintArea.innerHTML = state.reports.map(r => renderSf9Preview(r)).join(''); setTimeout(() => window.print(), 50); }
 
   async function init() { ensureCss(); await injectHtml(); cacheDom(); bindEvents(); loadCurrentClassData(); render(); updateOpenButtonsState(); window.CTMSF9 = api; }
-  async function open() { if (!hasLoadedClassForSf9()) { updateOpenButtonsState(); warnNoLoadedClass(); return; } await init(); if (!hasLoadedClassForSf9()) { updateOpenButtonsState(); warnNoLoadedClass(); return; } refresh(); if (dom.sf9Modal) { dom.sf9Modal.style.display = 'block'; dom.sf9Modal.setAttribute('aria-hidden','false'); } }
+  async function open() { if (typeof window.isCurrentClassPACE === 'function' && window.isCurrentClassPACE()) { if (typeof window.openPACE === 'function') return window.openPACE(); alert('PACE Library Unavailable'); return; } if (!hasLoadedClassForSf9()) { updateOpenButtonsState(); warnNoLoadedClass(); return; } await init(); if (!hasLoadedClassForSf9()) { updateOpenButtonsState(); warnNoLoadedClass(); return; } refresh(); if (dom.sf9Modal) { dom.sf9Modal.style.display = 'block'; dom.sf9Modal.setAttribute('aria-hidden','false'); } }
   function close() { if (!dom.sf9Modal) return; try { if (window.CTMModalA11y && typeof window.CTMModalA11y.prepareForHide === 'function') window.CTMModalA11y.prepareForHide(dom.sf9Modal); } catch (_) {} dom.sf9Modal.setAttribute('aria-hidden','true'); dom.sf9Modal.style.display = 'none'; }
   function refresh() { loadCurrentClassData(); render(); updateOpenButtonsState(); }
   function debugSnapshot() { return {version:VERSION, classId:state.classId, className:state.className, rosterCount:state.roster.length, hasGradeSheet:!!(state.gradeData && subjectList(state.gradeData).length), gradeDataSource:state.gradeData && state.gradeData.source || '', subjectCount:subjectList(state.gradeData).length, gradeRows:Object.keys((state.gradeData&&state.gradeData.grades)||{}).length, gradeSheetRosterCount:((state.gradeData&&state.gradeData.roster)||[]).length, mapehComponentLearners:Object.keys((state.gradeData&&state.gradeData.mapehComponents)||{}).length, meta:state.meta, selectedLearnerId:state.selectedLearnerId, policy:state.policy, displayProfile:state.displayProfile && {profile:state.displayProfile.profile, title:state.displayProfile.title, groupCount:(state.displayProfile.groups || []).length}, warnings:state.warnings.slice()}; }
-  const api = { init, open, close, refresh, debugSnapshot, normalizeSubjectName, resolveSubjectDisplayProfile, buildSubjectRowsForLearner, summarizeAttendanceForLearner, renderG12ModifiedThreeTermSubjectGrid, termSubjectRowsForLearner, conductAwardQualified };
+  const api = { init, open, close, refresh, debugSnapshot, isPACESystem: window.isPACESystem, isCurrentClassPACE: window.isCurrentClassPACE, normalizeSubjectName, resolveSubjectDisplayProfile, buildSubjectRowsForLearner, summarizeAttendanceForLearner, renderG12ModifiedThreeTermSubjectGrid, termSubjectRowsForLearner, conductAwardQualified };
   window.CTMSF9 = api;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true}); else init();
 })();
