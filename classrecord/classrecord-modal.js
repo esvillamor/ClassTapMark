@@ -38,6 +38,122 @@
 /* v18.26 fix: Subject Group Custom Institutional guidance note is shown only in Custom Institutional mode and hidden/cleared in Official DepEd mode. */
 /* v18.25 fix: Switching Grading Framework from Custom Institutional back to Official DepEd now clears custom-only header state and rerenders Official DepEd tabs/summary. */
 /* v18.23 fix: Summary tab term/quarter columns now use the effective custom academic structure selection; official DepEd logic remains unchanged. */
+/* Simplified pre-PACE preparation patch: detection and launcher routing only. */
+(function installAssessmentRoutingHelpers() {
+  'use strict';
+
+  function firstNonBlank(values) {
+    for (const value of values) {
+      if (value != null && String(value).trim()) return String(value).trim();
+    }
+    return '';
+  }
+
+  function assessmentMetadata(classInfo) {
+    if (!classInfo || typeof classInfo !== 'object') return null;
+    const nested = [
+      classInfo,
+      classInfo.classInfo,
+      classInfo.currentClass,
+      classInfo.classData,
+      classInfo.metadata,
+      classInfo.meta,
+      classInfo.header,
+      classInfo.recordHeader
+    ].filter(item => item && typeof item === 'object');
+    const read = keys => firstNonBlank(nested.flatMap(item => keys.map(key => item[key])));
+    return {
+      classId: read(['classId', 'id', 'classID']),
+      schoolYear: read(['schoolYear', 'schoolyear', 'sy', 'school_year']),
+      gradeLevel: read(['gradeLevel', 'gradelevel', 'grade', 'level'])
+    };
+  }
+
+  function parseAssessmentSchoolYear(value) {
+    const match = String(value == null ? '' : value).trim().match(/^(\d{4})\s*-\s*(\d{4})$/);
+    if (!match) return null;
+    const start = Number(match[1]);
+    const end = Number(match[2]);
+    return Number.isInteger(start) && end === start + 1 ? start : null;
+  }
+
+  function parseAssessmentGrade(value) {
+    const grade = String(value == null ? '' : value).trim();
+    if (/^(?:kindergarten|kinder)$/i.test(grade)) return 0;
+    const match = grade.match(/^grade\s*(\d{1,2})$/i);
+    if (!match) return null;
+    const number = Number(match[1]);
+    return Number.isInteger(number) && number >= 1 && number <= 12 ? number : null;
+  }
+
+  function isPACEClass(classInfo) {
+    try {
+      const meta = assessmentMetadata(classInfo);
+      if (!meta) return false;
+      const startYear = parseAssessmentSchoolYear(meta.schoolYear);
+      const grade = parseAssessmentGrade(meta.gradeLevel);
+      if (startYear == null || grade == null || startYear < 2026) return false;
+      const highestPACEGrade = startYear === 2026 ? 1 : (startYear === 2027 ? 2 : 3);
+      return grade <= highestPACEGrade;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getAssessmentSystem(classInfo) {
+    return isPACEClass(classInfo) ? 'PACE' : 'NUMERIC';
+  }
+
+  function currentAssessmentClassInfo() {
+    const context = window.CTMLoadedClassContext && typeof window.CTMLoadedClassContext === 'object'
+      ? window.CTMLoadedClassContext
+      : {};
+    const nested = context.currentClass || context.classInfo || context.classData || context.metadata || {};
+    const shared = window.CTMSharedHeader && typeof window.CTMSharedHeader.get === 'function'
+      ? window.CTMSharedHeader
+      : null;
+    const byId = id => {
+      const el = typeof document !== 'undefined' ? document.getElementById(id) : null;
+      return el ? (el.value || el.textContent || '') : '';
+    };
+    return Object.assign({}, nested, context, {
+      classId: firstNonBlank([window.currentClassId, context.classId, context.id, nested.classId, nested.id]),
+      schoolYear: firstNonBlank([
+        context.schoolYear, nested.schoolYear,
+        shared ? shared.get('schoolYear') : '',
+        byId('crSchoolYear'), byId('sf1SchoolYear'), byId('sf2SchoolYear'), byId('sf8SchoolYear')
+      ]),
+      gradeLevel: firstNonBlank([
+        context.gradeLevel, context.grade, nested.gradeLevel, nested.grade,
+        shared ? shared.get('gradeLevel') : '',
+        byId('crGradeLevel'), byId('sf1GradeLevel'), byId('sf2GradeLevel'), byId('sf8Grade')
+      ])
+    });
+  }
+
+  window.isPACEClass = isPACEClass;
+  window.getAssessmentSystem = getAssessmentSystem;
+
+  if (typeof window.openPACE !== 'function') {
+    window.openPACE = function () {
+      alert('PACE module not installed.');
+    };
+  }
+
+  window.openAssessmentModule = function openAssessmentModule(classInfo) {
+    const info = classInfo && typeof classInfo === 'object' ? classInfo : currentAssessmentClassInfo();
+    if (getAssessmentSystem(info) === 'PACE') {
+      if (typeof window.openPACE === 'function') return window.openPACE();
+      if (typeof window.alert === 'function') window.alert('PACE module not installed.');
+      return;
+    }
+    if (window.CTMClassRecord && typeof window.CTMClassRecord.open === 'function') {
+      return window.CTMClassRecord.open();
+    }
+    if (typeof window.alert === 'function') window.alert('Class Record module not installed.');
+  };
+})();
+
 (() => {
   'use strict';
   if (window.CTMClassRecord && typeof window.CTMClassRecord.init === 'function') return;
@@ -6191,7 +6307,7 @@ function importCsvText(csvText) {
       localStorage.setItem(indexKey(), JSON.stringify(cleanIndexList(loadIndex(), currentKey)));
       triggerNewRecordReset({ showFlash: false });
       flash('Saved school-year Class Record deleted. A fresh blank draft is ready.', 'success');
-    }); if ($id('crBtnImportCsv')) $id('crBtnImportCsv').addEventListener('click', promptImportCsv); if ($id('crBtnViewExcel')) $id('crBtnViewExcel').addEventListener('click', handleViewExcelClick); if ($id('crBtnExportCsv')) $id('crBtnExportCsv').addEventListener('click', exportCsv); window.addEventListener('ctm:shared-header-sync', e => { const detail = e && e.detail; if (!detail || !detail.field) return; if ((detail.sourceId || '').indexOf('cr') === 0) return; if (hasSavedClassRecordLoaded() && !canEditHeaderSettings()) return; if (applySharedHeaderData(detail.data || { [detail.field]: detail.value }, { forceEmptyOnly: false, rerender: false })) { if (hasSavedClassRecordLoaded()) markHeaderSettingsDirty(); recompute(); render(); } }); window.addEventListener('ctm:shared-header-sync-all', e => { const detail = e && e.detail; if (!detail || (detail.sourceId || '').indexOf('cr') === 0) return; if (hasSavedClassRecordLoaded() && !canEditHeaderSettings()) return; if (applySharedHeaderData(detail.data || {}, { forceEmptyOnly: false, rerender: false })) { if (hasSavedClassRecordLoaded()) markHeaderSettingsDirty(); recompute(); render(); } }); document.addEventListener('click', onComputationDetailsClick); document.addEventListener('keydown', onComputationDetailsKeydown); document.addEventListener('click', e => { const launcher = e.target && e.target.closest && e.target.closest('#btnOpenClassRecord'); if (!launcher) return; e.preventDefault(); open(); }); }
+    }); if ($id('crBtnImportCsv')) $id('crBtnImportCsv').addEventListener('click', promptImportCsv); if ($id('crBtnViewExcel')) $id('crBtnViewExcel').addEventListener('click', handleViewExcelClick); if ($id('crBtnExportCsv')) $id('crBtnExportCsv').addEventListener('click', exportCsv); window.addEventListener('ctm:shared-header-sync', e => { const detail = e && e.detail; if (!detail || !detail.field) return; if ((detail.sourceId || '').indexOf('cr') === 0) return; if (hasSavedClassRecordLoaded() && !canEditHeaderSettings()) return; if (applySharedHeaderData(detail.data || { [detail.field]: detail.value }, { forceEmptyOnly: false, rerender: false })) { if (hasSavedClassRecordLoaded()) markHeaderSettingsDirty(); recompute(); render(); } }); window.addEventListener('ctm:shared-header-sync-all', e => { const detail = e && e.detail; if (!detail || (detail.sourceId || '').indexOf('cr') === 0) return; if (hasSavedClassRecordLoaded() && !canEditHeaderSettings()) return; if (applySharedHeaderData(detail.data || {}, { forceEmptyOnly: false, rerender: false })) { if (hasSavedClassRecordLoaded()) markHeaderSettingsDirty(); recompute(); render(); } }); document.addEventListener('click', onComputationDetailsClick); document.addEventListener('keydown', onComputationDetailsKeydown); document.addEventListener('click', e => { const launcher = e.target && e.target.closest && e.target.closest('#btnOpenClassRecord'); if (!launcher) return; e.preventDefault(); if (typeof window.openAssessmentModule === 'function') window.openAssessmentModule(); else open(); }); }
 
   function hasLoadedHostClass() {
     const loadedId = text(window.currentClassId || '').trim();
