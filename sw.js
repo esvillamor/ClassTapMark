@@ -4,8 +4,8 @@
 - Caches CDN libraries needed by XLSX/PDF/compression/Excel export
 - Uses network-first only for rental-switch.js, with an offline fallback
 */
-const CACHE_NAME = 'ClassTapMark-cache-v12-2026-11-23';
-const DYNAMIC_CACHE = 'ctm-dynamic-v12-2026-11-23';
+const CACHE_NAME = 'ClassTapMark-cache-v12-2026-11-23p';
+const DYNAMIC_CACHE = 'ctm-dynamic-v12-2026-11-23p';
 
 // CDN libraries used by ClassTapMark modules.
 const CDN_XLSX = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
