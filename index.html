@@ -6,13 +6,14 @@
   <title>ClassTapMark | Offline-First Classroom Records for Teachers</title>
   <meta name="description" content="ClassTapMark is an offline-first classroom tool for attendance tracking, learner management, class records, grades, and DepEd-related school-form preparation." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="google-site-verification" content="VafkoIPw2lxWxaXJf-M8DLgf27pj7cX6_mqlxMMZ_rs" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Eric Villamor" />
   <meta name="application-name" content="ClassTapMark" />
   <meta name="keywords" content="ClassTapMark, teacher attendance tracker, learner management, classroom records, school forms, offline-first education app, DepEd-related workflows" />
-  <link rel="canonical" href="https://esvillamor.github.io/ClassTapMark/" />
-  <link rel="alternate" hreflang="en" href="https://esvillamor.github.io/ClassTapMark/" />
-  <link rel="alternate" hreflang="x-default" href="https://esvillamor.github.io/ClassTapMark/" />
+  <link rel="canonical" href="https://classtapmark.pwapp.workers.dev/" />
+  <link rel="alternate" hreflang="en" href="https://classtapmark.pwapp.workers.dev/" />
+  <link rel="alternate" hreflang="x-default" href="https://classtapmark.pwapp.workers.dev/" />
 
   <!-- Social sharing previews -->
   <meta property="og:type" content="website" />
@@ -20,15 +21,15 @@
   <meta property="og:locale" content="en_PH" />
   <meta property="og:title" content="ClassTapMark | Offline-First Classroom Records for Teachers" />
   <meta property="og:description" content="Manage attendance, learners, class records, grades, and DepEd-related school forms with an offline-first, teacher-developed web app." />
-  <meta property="og:url" content="https://esvillamor.github.io/ClassTapMark/" />
-  <meta property="og:image" content="https://esvillamor.github.io/ClassTapMark/icon512x512.png" />
+  <meta property="og:url" content="https://classtapmark.pwapp.workers.dev/" />
+  <meta property="og:image" content="https://classtapmark.pwapp.workers.dev/image/icon512x512.png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
   <meta property="og:image:alt" content="ClassTapMark application icon" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ClassTapMark | Classroom Records for Teachers" />
   <meta name="twitter:description" content="Offline-first attendance, learner management, class records, grades, and school-form preparation." />
-  <meta name="twitter:image" content="https://esvillamor.github.io/ClassTapMark/icon512x512.png" />
+  <meta name="twitter:image" content="https://classtapmark.pwapp.workers.dev/image/icon512x512.png" />
   <meta name="twitter:image:alt" content="ClassTapMark application icon" />
 
   <!-- Connection hints for existing third-party libraries -->
@@ -38,18 +39,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="msapplication-TileImage" content="icon192x192.png" />
+  <meta name="msapplication-TileImage" content="image/icon192x192.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icon192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.ico" />
+  <link rel="apple-touch-icon" sizes="192x192" href="image/icon192x192.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://esvillamor.github.io/ClassTapMark/#website",
-      "url": "https://esvillamor.github.io/ClassTapMark/",
+      "@id": "https://classtapmark.pwapp.workers.dev/#website",
+      "url": "https://classtapmark.pwapp.workers.dev/",
       "name": "ClassTapMark",
       "description": "Offline-first classroom records and attendance tool for teachers.",
       "inLanguage": "en-PH"
@@ -59,10 +60,10 @@
         "SoftwareApplication",
         "WebApplication"
       ],
-      "@id": "https://esvillamor.github.io/ClassTapMark/#application",
+      "@id": "https://classtapmark.pwapp.workers.dev/#application",
       "name": "ClassTapMark",
-      "url": "https://esvillamor.github.io/ClassTapMark/",
-      "image": "https://esvillamor.github.io/ClassTapMark/icon512x512.png",
+      "url": "https://classtapmark.pwapp.workers.dev/",
+      "image": "https://classtapmark.pwapp.workers.dev/image/icon512x512.png",
       "description": "An offline-first classroom tool for attendance tracking, learner management, class records, grades, and DepEd-related school-form preparation.",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Classroom management and school records",
@@ -1072,6 +1073,13 @@ body:not(.locked) #ctmStorageWrap{ display:block !important; }
 }
 .ctm-storage-hint.warn{ color:#b45309; font-weight:400; }
 .ctm-storage-hint.danger{ color:#b91c1c; font-weight:500; }
+
+.ctm-storage{cursor:pointer;position:relative}
+.ctm-storage-tooltip{position:fixed;display:none;background:rgba(20,20,20,.95);color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;z-index:3000;pointer-events:none}
+#ctmBackupModal .modal-content{width:100vw !important;height:100vh !important;max-width:none !important;max-height:none !important;margin:0 !important;border-radius:0 !important;overflow:auto !important;padding:1.25rem;}
+.ctm-backup-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.ctm-backup-actions button{flex:1}
+
 
 #supportLauncher:hover{
   box-shadow: 0 0 0 4px rgba(102,126,234,.20);
@@ -3357,7 +3365,7 @@ body:not(.locked) #ctmUnlockedEmojiArea{
 <div id="freeRentalModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" style="display:none">
   <div class="modal-content" style="max-width: 900px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;gap:.6rem;">
-      <h3 style="margin:0">Free Rental License</h3>
+      <h3 style="margin:0">Free Trial License</h3>
       <button class="danger" style="padding:.25rem .6rem" id="freeRentalCloseBtn" aria-label="Close">✕</button>
     </div>
 
@@ -3368,7 +3376,7 @@ body:not(.locked) #ctmUnlockedEmojiArea{
     <iframe
       id="freeRentalFrame"
       src="free-rental.html"
-      title="Free Rental License"
+      title="Free Trial License"
       style="width:100%;height:72vh;border:1px solid #e8ecf4;border-radius:12px;background:#fff;"
       loading="lazy"
     ></iframe>
@@ -3715,6 +3723,12 @@ function normalizeRosterKeysToRaw() {
 
     // One-time migration: compress existing eligible raw entries (non-destructive)
     function migrateExisting() {
+      try {
+        if (sessionStorage.getItem('ctmSkipReadableBackupMigrationOnce') === '1') {
+          sessionStorage.removeItem('ctmSkipReadableBackupMigrationOnce');
+          return;
+        }
+      } catch (_) {}
       if (!hasLZ()) return;
       const keys = Object.keys(localStorage);
       for (const k of keys) {
@@ -7045,13 +7059,13 @@ function initLicenseActionButtons(){
   buyBtn.type = 'button';
   buyBtn.style.flex = '1';
   //buyBtn.textContent = 'Buy License';
-  buyBtn.textContent = 'Free License';
+  buyBtn.textContent = 'Get License';
 
 buyBtn.addEventListener('click', (e) => {
   e.preventDefault();
   e.stopPropagation();
   //window.open(BUY_URL, '_blank', 'noopener,noreferrer');
-  window.open(BUY_URL, 'noopener,noreferrer');
+  openLicenseChoiceModal();
 });
 
 
@@ -7059,7 +7073,7 @@ buyBtn.addEventListener('click', (e) => {
   regBtn.id = 'btnRegister';
   regBtn.type = 'button';
   regBtn.style.flex = '1';
-  regBtn.textContent = 'Register License';
+  regBtn.textContent = 'License';
   regBtn.classList.add('ctm-register-attention');
   regBtn.setAttribute('title', 'Register this license');
   regBtn.setAttribute('aria-label', 'Register this license');
@@ -7183,7 +7197,7 @@ function freeRentalAllowed(){
 // --- Free Rental ON/OFF enforcement (does not affect paid licenses) ---
 const rentalAttempt = isFreeRentalEntered(email, license, signature);
 if (rentalAttempt && !freeRentalAllowed()){
-  throw new Error('Free Rental License is currently disabled.');
+  throw new Error('Free Trial License is currently disabled.');
 }				
         const ok = await verify(signature, email, license);
         if (!ok) throw new Error('Invalid email/license/signature.');
@@ -7348,7 +7362,7 @@ if (rentalAttempt && !freeRentalAllowed()){
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('/ClassTapMark/sw.js')
+      navigator.serviceWorker.register('/sw.js')
         .then(()=>console.log('SW registered!'))
         .catch(err=>console.log('SW registration failed:', err));
     });
@@ -9261,7 +9275,7 @@ document.addEventListener('click', function (e) {
 
     btn.classList.add('ctm-register-attention');
     if ((btn.textContent || '').trim().toLowerCase() === 'register') {
-      btn.textContent = 'Register License';
+      btn.textContent = 'License';
     }
     btn.setAttribute('title', 'Register this license');
     btn.setAttribute('aria-label', 'Register this license');
@@ -9414,6 +9428,205 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 
+<script>
+(function(){
+  window.openLicenseChoiceModal = function(){
+    let m = document.getElementById("ctmLicenseChoiceModal");
+    if(m){ m.style.display = "block"; return; }
+
+    const modal = document.createElement("div");
+    modal.id = "ctmLicenseChoiceModal";
+    modal.className = "modal";
+    modal.style.display = "block";
+    modal.innerHTML = `
+      <div class="modal-content" style="max-width:680px;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+          <h3 style="margin:0;">Choose Your Access Plan</h3>
+          <button id="ctmLicenseChoiceClose" class="danger">✕</button>
+        </div>
+        <p style="margin:0 0 1rem;font-size:.9rem;color:#555;text-align:left;">
+          All student records stay privately on your device. Select how you’d like to unlock full editing, school forms, and exports.
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;text-align:left;">
+          
+          <!-- Paid License Card -->
+          <div style="border:2px solid #667eea;border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between;background:#f8f9ff;">
+            <div>
+              <span style="display:inline-block;background:#667eea;color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.4px;margin-bottom:.5rem;">
+                BEST FOR SCHOOL YEAR
+              </span>
+              <h3 style="margin:0 0 .35rem;">1-Year Teacher License — ₱365</h3>
+              <p style="margin:0 0 .75rem;font-size:.88rem;color:#444;">
+                Full, uninterrupted access for an entire school year across your devices.
+              </p>
+              <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:.85rem;color:#333;line-height:1.45;">
+                <li><strong>365 days</strong> of full access to attendance, class records, and DepEd school forms</li>
+                <li>Use on <strong>up to 5 devices</strong> (phone, school laptop, home PC)</li>
+                <li><strong>Instant delivery</strong> on screen and via email after payment</li>
+                <li><strong>100% offline-ready</strong> once unlocked</li>
+                <li><strong>Easy renewal</strong> anytime (unused days carry over)</li>
+              </ul>
+            </div>
+            <button id="ctmBuyLicenseOption" class="primary" style="width:100%;">Get 1-Year License (₱365)</button>
+          </div>
+
+          <!-- Free Trial Card -->
+          <div style="border:1px solid #e1e5e9;border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span style="display:inline-block;background:#e9ecef;color:#495057;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.4px;margin-bottom:.5rem;">
+                TRY FIRST
+              </span>
+              <h3 style="margin:0 0 .35rem;">Free Trial Pass</h3>
+              <p style="margin:0 0 .75rem;font-size:.88rem;color:#444;">
+                Test all features in your classroom before purchasing a license.
+              </p>
+              <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:.85rem;color:#333;line-height:1.45;">
+                <li>Explore full editing and form generation at zero cost</li>
+                <li>Instant activation using shared trial credentials</li>
+                <li>Your encoded classes stay saved locally when you upgrade later</li>
+                <li style="color:#666;"><em>Subject to availability; trial access may pause anytime without prior notice.</em></li>
+              </ul>
+            </div>
+            <button id="ctmFreeLicenseOption" class="primary" style="width:100%;">Get Free Trial Credentials</button>
+          </div>
+
+        </div>
+
+        <p style="margin:1rem 0 0;font-size:.82rem;color:#666;text-align:center;">
+          Already have your credentials? Close this window to paste your Email, License Key, and Signature and click <strong>Unlock</strong>.
+        </p>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+    function close(){ modal.style.display = "none"; }
+    document.getElementById("ctmLicenseChoiceClose").onclick = close;
+    modal.onclick = e => { if(e.target === modal) close(); };
+    document.getElementById("ctmBuyLicenseOption").onclick = () => window.open("support.html", "_blank", "noopener,noreferrer");
+    document.getElementById("ctmFreeLicenseOption").onclick = () => window.open("free-rental.html", "_blank", "noopener,noreferrer");
+  };
+})();
+</script>
+
+
+
+
+
+<script>
+(function(){
+const RENTAL_EMAIL='teacher1@example.com';
+const RENTAL_LIC='CTM-0798A1AA';
+const RENTAL_SIG='3a92a7e61a9094ed2394c417e684b6724d6222df21e376855e605071a5977befb01f418929eeb3f318f2b3adedcc86a2df7b009c9bbf86db34ab18d0d43a9503';
+function isTrialUser(){
+ const email=(document.getElementById('proEmail')?.value||'').trim().toLowerCase();
+ const lic=(document.getElementById('proLicense')?.value||'').trim();
+ const sig=(document.getElementById('proSignature')?.value||'').trim().toLowerCase();
+ return email===RENTAL_EMAIL.toLowerCase() && lic===RENTAL_LIC && sig===RENTAL_SIG.toLowerCase();
+}
+function ensureModal(){
+ let m=document.getElementById('ctmTrialCountdownModal');
+ if(m) return m;
+ m=document.createElement('div');
+ m.id='ctmTrialCountdownModal';
+ m.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999999;align-items:center;justify-content:center;padding:20px';
+ m.innerHTML='<div style="max-width:520px;width:100%;background:#fff;border-radius:16px;padding:24px;text-align:center"><h3>Trial Notice</h3><p>Trial access may pause anytime without prior notice.</p><p id="ctmTrialCountdown" style="font-weight:bold;color:#dc3545">30</p><button id="ctmBuyBtn" style="padding:12px 18px;background:#667eea;color:#fff;border:none;border-radius:10px;cursor:pointer">Get 1-Year License</button></div>';
+ document.body.appendChild(m);
+ document.getElementById('ctmBuyBtn').onclick=function(){window.open('support.html','_blank','noopener,noreferrer');};
+ return m;
+}
+function cycle(){
+ const modal=ensureModal();
+ if(document.body.classList.contains('locked') || !isTrialUser()){modal.style.display='none';setTimeout(cycle,30000);return;}
+ modal.style.display='flex';
+ let remain=30;
+ const lbl=document.getElementById('ctmTrialCountdown');
+ lbl.textContent='Closes in '+remain+'s';
+ const t=setInterval(()=>{remain--; if(lbl) lbl.textContent='Closes in '+remain+'s';},1000);
+ setTimeout(()=>{clearInterval(t);modal.style.display='none';setTimeout(cycle,30000);},30000);
+}
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(cycle,30000);});
+})();
+</script>
+
+<div id="ctmStorageTooltip" class="ctm-storage-tooltip">Create Backup or Migrate to other Device</div>
+<div id="ctmBackupModal" class="modal" style="display:none">
+<div class="modal-content">
+<h3>Backup & Restore</h3>
+<p>Your ClassTapMark records are stored only on this device. Create backups regularly before changing devices, clearing browser data, reinstalling your browser, or making major updates.</p>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:.75rem 0;">
+<p><strong>📦 Portable Backup (Recommended)</strong><br>Creates a readable backup designed for moving records between devices and future ClassTapMark versions.</p>
+<ul><li>Easier migration to another phone or computer</li><li>Better future-version compatibility</li><li>Human-readable JSON file</li><li>Recommended for most teachers</li></ul>
+<p><strong>💡 Best for:</strong> New laptop, new phone, long-term archiving, and regular backups.</p>
+</div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:.75rem 0;">
+<p><strong>💾 Exact Clone Backup</strong><br>Creates an exact copy of the current local storage, including optimized internal storage formats used by ClassTapMark.</p>
+<ul><li>Smallest backup size</li><li>Fastest restore</li><li>Most accurate device-to-device recovery</li><li>Best for large databases near browser storage limits</li></ul>
+<p><strong>💡 Best for:</strong> Full recovery, device reset, browser reset, troubleshooting, and advanced users.</p>
+</div>
+<p><strong>Export Backup</strong> creates a readable JSON backup suitable for migration across future versions containing your locally stored classes, learners, attendance records, grades, and settings. Save the file to a safe location such as Google Drive, OneDrive, USB storage, or another device.</p>
+<p><strong>Import Backup</strong> restores either a Portable Backup or an Exact Clone Backup. Because backup versions cannot be reliably compared, importing will replace all existing local data on this device.</p>
+<div class="ctm-backup-actions">
+<button id="ctmExportPortableBtn" class="primary">Export Portable Backup</button><button id="ctmExportCloneBtn" class="primary">Export Exact Clone</button>
+<button id="ctmImportBackupBtn" class="danger">Import Backup</button>
+<button id="ctmCloseBackupBtn" class="edit">Close</button>
+</div>
+</div></div>
+<script>
+(function(){
+function ctmExportBackup(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!=null)data[k]=localStorage.getItem(k);}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'),url=URL.createObjectURL(blob);
+  a.href=url;a.download=`ClassTapMark_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function ctmImportBackup(){
+  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
+  input.onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+    try{
+      const parsed=JSON.parse(await f.text());
+        const storage=(parsed&&parsed.storage&&typeof parsed.storage==='object')?parsed.storage:parsed;
+      if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw new Error('The selected file is not a valid ClassTapMark backup object.');
+      const entries=Object.entries(storage);if(!entries.length)throw new Error('The selected backup is empty.');
+      for(const [k,v] of entries)if(typeof k!=='string'||typeof v!=='string')throw new Error('Backup entries must contain localStorage string values.');
+      if(!confirm(`This backup contains ${entries.length} stored items. Importing it will overwrite all existing ClassTapMark data on this device. Continue?`))return;
+      const nativeClear=Storage.prototype.clear,nativeSet=Storage.prototype.setItem;
+      nativeClear.call(localStorage);
+      for(const [k,v] of entries)nativeSet.call(localStorage,k,v);
+      try{sessionStorage.setItem('ctmSkipReadableBackupMigrationOnce','1');}catch(_){}
+      alert(`Backup restored successfully (${entries.length} items). The app will now reload.`);location.reload();
+    }catch(err){alert('Backup import failed: '+(err&&err.message?err.message:'Invalid JSON backup file.'));}
+  };input.click();
+}
+document.addEventListener('DOMContentLoaded',()=>{const wrap=document.getElementById('ctmStorageWrap');const tip=document.getElementById('ctmStorageTooltip');const modal=document.getElementById('ctmBackupModal');if(!wrap)return;let timer=null;const showTip=(x,y)=>{tip.style.display='block';tip.style.left=(x+12)+'px';tip.style.top=(y+12)+'px';};const hideTip=()=>tip.style.display='none';wrap.addEventListener('mouseenter',e=>showTip(e.clientX,e.clientY));wrap.addEventListener('mousemove',e=>showTip(e.clientX,e.clientY));wrap.addEventListener('mouseleave',hideTip);wrap.addEventListener('touchstart',e=>{const t=e.touches[0];timer=setTimeout(()=>showTip(t.clientX,t.clientY),600);},{passive:true});wrap.addEventListener('touchend',()=>{clearTimeout(timer);setTimeout(hideTip,1200);});wrap.addEventListener('click',()=>{modal.style.display='block';});document.getElementById('ctmCloseBackupBtn').onclick=()=>modal.style.display='none';document.getElementById('ctmExportPortableBtn').onclick=()=>ctmExportBackup('portable');document.getElementById('ctmExportCloneBtn').onclick=()=>ctmExportBackup('clone');document.getElementById('ctmImportBackupBtn').onclick=ctmImportBackup;modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none';});});
+})();
+</script>
+
+<script>
+  (function () {
+    // Check if the user is on the GitHub Pages host and path
+    const isGitHubHost = window.location.hostname === "esvillamor.github.io";
+    const isClassTapMarkPath = window.location.pathname.startsWith("/ClassTapMark");
+
+    if (isGitHubHost && isClassTapMarkPath) {
+      const newUrl = "https://classtapmark.pwapp.workers.dev/";
+      
+      const message =
+        "📢 Important Notice: ClassTapMark has moved to a new home!\n\n" +
+        "This GitHub version will be unpublished soon. Before leaving this page, " +
+        "please make sure you have exported a Portable Backup of your records so you can import them into the new site.\n\n" +
+        "• Click OK to go to the new site now (" + newUrl + ").\n" +
+        "• Click Cancel to stay here first and export your backup.";
+
+      // confirm() shows OK and Cancel buttons
+      if (window.confirm(message)) {
+        window.location.replace(newUrl);
+      }
+    }
+  })();
+</script>
 </body>
 <!--
 Please fully obfuscate the attached file using a NON‑HUMAN‑READABLE method.
