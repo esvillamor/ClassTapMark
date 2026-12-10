@@ -9530,7 +9530,7 @@ function ensureModal(){
  m=document.createElement('div');
  m.id='ctmTrialCountdownModal';
  m.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999999;align-items:center;justify-content:center;padding:20px';
- m.innerHTML='<div style="max-width:520px;width:100%;background:#fff;border-radius:16px;padding:24px;text-align:center"><h3>Trial Notice</h3><p>Trial access may pause anytime without prior notice.</p><p id="ctmTrialCountdown" style="font-weight:bold;color:#dc3545">30</p><button id="ctmBuyBtn" style="padding:12px 18px;background:#667eea;color:#fff;border:none;border-radius:10px;cursor:pointer">Get 1-Year License</button></div>';
+ m.innerHTML='<div style="max-width:520px;width:100%;background:#fff;border-radius:16px;padding:24px;text-align:center"><h3>Trial Notice</h3><p>Trial access may pause anytime without prior notice.</p><p id="ctmTrialCountdown" style="font-weight:bold;color:#dc3545">30</p><button id="ctmBuyBtn" style="padding:12px 18px;background:#667eea;color:#fff;border:none;border-radius:10px;cursor:pointer">Get 1-Year License (₱365)</button></div>';
  document.body.appendChild(m);
  document.getElementById('ctmBuyBtn').onclick=function(){window.open('support.html','noopener,noreferrer');};
  return m;
