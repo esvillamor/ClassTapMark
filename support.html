@@ -210,6 +210,34 @@
 
   <script>
     (function(){
+	
+	      // Close button visibility and redirect logic
+      const closeBtn = document.getElementById('closeBtn');
+      if (closeBtn) {
+        const origin = window.location.origin.toLowerCase();
+        const pathname = window.location.pathname.toLowerCase();
+        const protocol = window.location.protocol;
+        const hostname = window.location.hostname;
+
+        const isAllowed =
+          (origin === 'https://classtapmark.pwapp.workers.dev' && pathname === '/support.html') ||
+          (origin === 'https://esvillamor.github.io' && pathname === '/classtapmark/support.html') ||
+          hostname === 'localhost' ||
+          hostname === '127.0.0.1' ||
+          (protocol === 'file:' && pathname.endsWith('/support.html'));
+
+        if (isAllowed) {
+          closeBtn.style.display = 'flex';
+          closeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.location.href = 'index.html';
+          });
+        } else {
+          closeBtn.style.display = 'none';
+        }
+      }
+
+	
       const track = document.getElementById('track');
       const carousel = document.getElementById('carousel');
       const prevBtn = document.getElementById('prevBtn');
