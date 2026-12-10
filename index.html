@@ -9525,17 +9525,57 @@ function isTrialUser(){
  const sig=(document.getElementById('proSignature')?.value||'').trim().toLowerCase();
  return email===RENTAL_EMAIL.toLowerCase() && lic===RENTAL_LIC && sig===RENTAL_SIG.toLowerCase();
 }
-function ensureModal(){
- let m=document.getElementById('ctmTrialCountdownModal');
- if(m) return m;
- m=document.createElement('div');
- m.id='ctmTrialCountdownModal';
- m.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999999;align-items:center;justify-content:center;padding:20px';
- m.innerHTML='<div style="max-width:520px;width:100%;background:#fff;border-radius:16px;padding:24px;text-align:center"><h3>Trial Notice</h3><p>Trial access may pause anytime without prior notice.</p><p id="ctmTrialCountdown" style="font-weight:bold;color:#dc3545">30</p><button id="ctmBuyBtn" style="padding:12px 18px;background:#667eea;color:#fff;border:none;border-radius:10px;cursor:pointer">Get 1-Year License (₱365)</button></div>';
- document.body.appendChild(m);
- document.getElementById('ctmBuyBtn').onclick=function(){window.open('support.html','noopener,noreferrer');};
- return m;
+
+function ensureModal() {
+    let m = document.getElementById('ctmTrialCountdownModal');
+    if (m) return m;
+
+    m = document.createElement('div');
+    m.id = 'ctmTrialCountdownModal';
+    m.style.cssText =
+        'display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999999;align-items:center;justify-content:center;padding:20px';
+
+    m.innerHTML = `
+        <div style="max-width:520px;width:100%;background:#fff;border-radius:16px;padding:24px;text-align:center">
+            <h3>Trial Notice</h3>
+
+            <p style="margin:0 0 .75rem;font-size:.95rem;">
+                Trial access may pause anytime without prior notice.
+            </p>
+
+            <p style="margin:0 0 .75rem;font-size:.88rem;color:#444;">
+                Get full uninterrupted access for an entire school year across your devices.
+            </p>
+
+            <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:.85rem;color:#333;line-height:1.45;text-align:left;">
+                <li><strong>365 days</strong> of full access to attendance, class records, and DepEd school forms</li>
+                <li>Use on <strong>up to 5 devices</strong> (phone, school laptop, home PC)</li>
+                <li><strong>Instant delivery</strong> on screen and via email after payment</li>
+                <li><strong>100% offline-ready</strong> once unlocked</li>
+                <li><strong>Easy renewal</strong> anytime (unused days carry over)</li>
+            </ul>
+
+            <p id="ctmTrialCountdown"
+               style="font-weight:bold;color:#dc3545;font-size:1.1rem;margin-bottom:12px;">
+               30
+            </p>
+
+            <button id="ctmBuyBtn"
+                style="padding:12px 18px;background:#667eea;color:#fff;border:none;border-radius:10px;cursor:pointer">
+                Get 1-Year License (₱365)
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(m);
+
+    document.getElementById('ctmBuyBtn').onclick = function () {
+        window.open('support.html', '_blank', 'noopener,noreferrer');
+    };
+
+    return m;
 }
+
 function cycle(){
  const modal=ensureModal();
  if(document.body.classList.contains('locked') || !isTrialUser()){modal.style.display='none';setTimeout(cycle,30000);return;}
