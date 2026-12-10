@@ -214,14 +214,14 @@
 	      // Close button visibility and redirect logic
       const closeBtn = document.getElementById('closeBtn');
       if (closeBtn) {
-        // const origin = window.location.origin.toLowerCase();
-        // const pathname = window.location.pathname.toLowerCase();
+        const origin = window.location.origin.toLowerCase();
+        const pathname = window.location.pathname.toLowerCase();
         const protocol = window.location.protocol;
         const hostname = window.location.hostname;
 
         const isAllowed =
           (origin === 'https://classtapmark.pwapp.workers.dev' && pathname === '/support.html') ||
-          (origin === 'https://esvillamor.github.io' && pathname === '/ClassTapMark/support.html') ||
+          (origin === 'https://esvillamor.github.io' && pathname === '/classtapmark/support.html') ||
           hostname === 'localhost' ||
           hostname === '127.0.0.1' ||
           (protocol === 'file:' && pathname.endsWith('/support.html'));
