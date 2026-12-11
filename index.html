@@ -9504,7 +9504,7 @@ document.addEventListener('click', function (e) {
     function close(){ modal.style.display = "none"; }
     document.getElementById("ctmLicenseChoiceClose").onclick = close;
     modal.onclick = e => { if(e.target === modal) close(); };
-    document.getElementById("ctmBuyLicenseOption").onclick = () => window.open("support.html", "noopener,noreferrer");
+    document.getElementById("ctmBuyLicenseOption").onclick = () => window.open("buy.html", "noopener,noreferrer");
     document.getElementById("ctmFreeLicenseOption").onclick = () => window.open("free-rental.html", "noopener,noreferrer");
   };
 })();
@@ -9570,7 +9570,7 @@ function ensureModal() {
     document.body.appendChild(m);
 
     document.getElementById('ctmBuyBtn').onclick = function () {
-        window.open('support.html', '_blank', 'noopener,noreferrer');
+        window.open('buy.html', '_blank', 'noopener,noreferrer');
     };
 
     return m;
