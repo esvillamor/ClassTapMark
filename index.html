@@ -9504,15 +9504,19 @@ document.addEventListener('click', function (e) {
     function close(){ modal.style.display = "none"; }
     document.getElementById("ctmLicenseChoiceClose").onclick = close;
     modal.onclick = e => { if(e.target === modal) close(); };
-    document.getElementById("ctmBuyLicenseOption").onclick = () => window.open("buy.html", "noopener,noreferrer");
-    document.getElementById("ctmFreeLicenseOption").onclick = () => window.open("free-rental.html", "noopener,noreferrer");
+    
+    document.getElementById("ctmBuyLicenseOption").onclick = () => {
+      close();
+      window.open("buy.html", "_blank", "noopener,noreferrer");
+    };
+    
+    document.getElementById("ctmFreeLicenseOption").onclick = () => {
+      close();
+      window.open("free-rental.html", "_blank", "noopener,noreferrer");
+    };
   };
 })();
 </script>
-
-
-
-
 
 <script>
 (function(){
